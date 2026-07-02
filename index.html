@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>General Registration Portal</title>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="bg-blur bg-blur-1"></div>
+  <div class="bg-blur bg-blur-2"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header animate-fade-in">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <i data-lucide="shield-check"></i>
+        </div>
+        <div>
+          <h1>Registration Portal</h1>
+          <p>Secure Information Management System</p>
+        </div>
+      </div>
+      <div class="live-status">
+        <span class="pulse-dot"></span>
+        <span>System Active</span>
+      </div>
+    </header>
+
+    <!-- Main Content Centered -->
+    <main class="main-centered">
+      <!-- Registration Form Card -->
+      <section class="card form-card animate-slide-up">
+        <div class="card-header">
+          <div class="card-title-icon">
+            <i data-lucide="user-plus"></i>
+          </div>
+          <div>
+            <h2>Registration Form</h2>
+            <p>Fill out the details below to submit data to the Google Sheet</p>
+          </div>
+        </div>
+
+        <form id="registrationForm" novalidate>
+          <div class="form-grid">
+            <!-- ID -->
+            <div class="form-group">
+              <label for="regId">ID / Registration Number</label>
+              <div class="input-wrapper">
+                <i data-lucide="hash" class="input-icon"></i>
+                <input type="text" id="regId" name="regId" placeholder="e.g., EMP-1024" required autocomplete="off">
+              </div>
+              <div class="error-msg" id="regIdError">Please enter a valid ID (alphanumeric, min 3 chars)</div>
+            </div>
+
+            <!-- Name -->
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <div class="input-wrapper">
+                <i data-lucide="user" class="input-icon"></i>
+                <input type="text" id="fullName" name="fullName" placeholder="e.g., John Doe" required autocomplete="off">
+              </div>
+              <div class="error-msg" id="fullNameError">Name must contain only letters and spaces</div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <div class="input-wrapper">
+                <i data-lucide="mail" class="input-icon"></i>
+                <input type="email" id="email" name="email" placeholder="e.g., john@example.com" required autocomplete="off">
+              </div>
+              <div class="error-msg" id="emailError">Please enter a valid email address</div>
+            </div>
+
+            <!-- Phone -->
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <div class="input-wrapper">
+                <i data-lucide="phone" class="input-icon"></i>
+                <input type="tel" id="phone" name="phone" placeholder="e.g., +1 234 567 8900" required autocomplete="off">
+              </div>
+              <div class="error-msg" id="phoneError">Please enter a valid phone number (10-15 digits)</div>
+            </div>
+
+            <!-- Department -->
+            <div class="form-group">
+              <label for="department">Department</label>
+              <div class="input-wrapper">
+                <i data-lucide="building" class="input-icon"></i>
+                <select id="department" name="department" required>
+                  <option value="" disabled selected>Select Department</option>
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Information Technology">Information Technology</option>
+                  <option value="Electrical Engineering">Electrical Engineering</option>
+                  <option value="Mechanical Engineering">Mechanical Engineering</option>
+                  <option value="Business Administration">Business Administration</option>
+                  <option value="Human Resources">Human Resources</option>
+                  <option value="Finance & Accounts">Finance & Accounts</option>
+                </select>
+              </div>
+              <div class="error-msg" id="departmentError">Please select a department</div>
+            </div>
+
+            <!-- Birth Date -->
+            <div class="form-group">
+              <label for="birthDate">Birth Date</label>
+              <div class="input-wrapper">
+                <i data-lucide="calendar" class="input-icon"></i>
+                <input type="date" id="birthDate" name="birthDate" required>
+              </div>
+              <div class="error-msg" id="birthDateError">Must be at least 15 years old</div>
+            </div>
+
+            <!-- NID Number -->
+            <div class="form-group">
+              <label for="nidNumber">NID (National ID) Number</label>
+              <div class="input-wrapper">
+                <i data-lucide="credit-card" class="input-icon"></i>
+                <input type="text" id="nidNumber" name="nidNumber" placeholder="e.g., 1234567890" required autocomplete="off">
+              </div>
+              <div class="error-msg" id="nidNumberError">NID must be 10, 13, or 17 numeric digits</div>
+            </div>
+
+            <!-- Roll Number -->
+            <div class="form-group">
+              <label for="rollNumber">Roll Number</label>
+              <div class="input-wrapper">
+                <i data-lucide="binary" class="input-icon"></i>
+                <input type="text" id="rollNumber" name="rollNumber" placeholder="e.g., 50210" required autocomplete="off">
+              </div>
+              <div class="error-msg" id="rollNumberError">Roll number must be numeric (2-10 digits)</div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="resetBtn" class="btn btn-secondary">
+              <i data-lucide="rotate-ccw"></i>
+              Reset
+            </button>
+            <button type="submit" id="submitBtn" class="btn btn-primary">
+              <i data-lucide="send" id="submitIcon"></i>
+              <span id="submitText">Submit Registration</span>
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Main JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
